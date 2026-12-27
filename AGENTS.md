@@ -1,87 +1,69 @@
-# Antigravity Workspace Guidelines
+# Agent Guidelines: Logical Reasoning & Rule Verification
 
-This repository serves as a workspace template for Python projects developed with **Google Antigravity** and **Marimo**.
+This workspace is dedicated to **Logical Reasoning, Automatic Rule Verification, and Regulatory Code Navigation** using **SWI-Prolog (`11.0.3`)**, **Constraint Logic Programming (`CLP(B)`, `CLP(Q)`, `CLP(FD)`)**, and **Goal-Directed ASP (`s(CASP)` / `ssCASP`)**.
 
----
-
-## 1. Project Architecture & Directory Layout
-
-```
-.
-├── .agents/                 # Workspace-scoped Antigravity rules and skills
-│   ├── rules/               # Coding style and framework rules
-│   └── skills/              # Workspace runbooks and custom workflows
-├── .vscode/                 # IDE configurations (ported & optimized)
-│   ├── settings.json        # Python interpreter, analysis extraPaths, autocomplete
-│   ├── launch.json          # Debuggers for Python scripts and Marimo apps
-│   ├── tasks.json           # Tasks for Marimo edit/run and pytest
-│   └── extensions.json      # Recommended extensions (Marimo, Python, Ruff)
-├── data/                    # Project datasets and inputs
-├── docs/                    # Project documentation
-├── examples/                # Example scripts and usage demonstrations
-├── img/                     # Graphics and diagrams
-├── md/                      # Markdown notes and reports
-├── nb/                      # Marimo interactive notebooks (.py) and Jupyter (.ipynb)
-├── output/                  # Generated figures, exports, and outputs
-├── priv/                    # Private configuration or credentials (gitignored)
-├── queries/                 # SQL / data queries
-├── src/                     # All custom Python packages and domain modules
-│   ├── core/                # Core domain abstractions, units, and models
-│   └── utils/               # General-purpose helper utilities
-├── tests/                   # Pytest test suites
-├── tex/                     # LaTeX documents, reports, and templates
-├── .env                     # PYTHONPATH=src for terminal and test runs
-├── pyrightconfig.json       # Type checker extraPaths ("src")
-├── jupytext.toml            # Jupytext notebook pairing configuration
-├── requirements.txt         # Package dependencies
-└── setup.py                 # Setuptools config with dynamic src/ package discovery
-```
+> This workspace originated from a Python + Marimo template. Original Marimo template instructions are archived in [AGENTS_marimo.md](file:///c:/dev/prolog-testing/AGENTS_marimo.md) and still apply when editing notebooks in `nb/`.
 
 ---
 
-## 2. Source Packages & Imports
+## 1. Primary Stack & Verified Tools
 
-- **Location:** All custom-made packages must reside in `src/` (e.g., `src/core`, `src/<project_module>`).
-- **Import Style:** Import top-level packages directly (e.g., `import core`, `from core import ureg`).
-- **Path Resolution:** The workspace is pre-configured with:
-  - `.env`: `PYTHONPATH=src`
-  - `.vscode/settings.json`: `"python.analysis.extraPaths": ["${workspaceFolder}/src"]`
-  - `pyrightconfig.json`: `"extraPaths": ["src"]`
-  - `pyTemplate-master.code-workspace`: `"terminal.integrated.env.windows": {"PYTHONPATH": "${workspaceFolder}/src"}`
-- **Editable Install:** Run `pip install -e .` to link all packages in `src/` into the environment.
+- **SWI-Prolog**: `11.0.3` (`C:\Program Files\swipl\bin\swipl.exe`, GUI `swipl-win.exe`).
+- **Installed Packs**: `scasp v2.0.2` (`scasp` and `sscasp` engines) and `lsp_server v3.18.2`.
+- **Available Libraries**: `clpb`, `clpq`, `clpr`, `clpfd`, `scasp`, `sscasp`, `tabling`, `plunit`, `http/http_server`, `pengines`, `janus`, `pce`.
+- **Python Layer (visualization & tests)**: `C:\Python312\python.exe` (`3.12.10`) with `marimo 0.23.14`, `pytest 9.1.1`, `graphviz 0.21`, `sympy 1.14.0`, `scipy 1.16.3`.
+- **Graphviz Binary**: `c:\Graphviz-14.1.5-win64\bin\dot.exe`.
+- **Not Installed**: Full local SWISH server, `clingo`, `z3`, `lean`/`elan`, `docker`, WSL distros, or VS Code Prolog extension. Do not assume these are available without checking first.
 
 ---
 
-## 3. Working with Marimo
+## 2. Workspace Layout
 
-- Marimo files are pure Python files stored in `nb/` (e.g. `nb/template_marimo.py`).
-- **Edit Mode:** Run `marimo edit nb/<notebook>.py` or use the Antigravity task/debugger `Marimo: Edit Current File`.
-- **Run Mode:** Run `marimo run nb/<notebook>.py` to serve as a reactive web application.
-- **Rules for Reactive Cells:**
-  - Keep cell functions focused and pure where possible.
-  - Avoid mutating shared global state inside cells; return values and pass them as cell arguments.
-  - Use `mo.ui` for interactive inputs (`mo.ui.slider`, `mo.ui.dropdown`, etc.).
-  - Lay out UI components using `mo.vstack`, `mo.hstack`, `mo.accordion`, and `mo.tabs`.
+- `books/simply-logical-master/` -- Peter Flach's *Simply Logical* chapters and Prolog code.
+- `playground/swish-examples/` -- `58` local SWISH `.pl`/`.swinb` examples (including `kb.pl`).
+- `playground/swish_compat.pl` -- Compatibility shim stripping SWISH `use_rendering/1,2` directives for CLI `swipl`.
+- `playground/scasp/` -- `105` `s(CASP)` examples (`birds.pl`, Event Calculus, `dyncall/http.pl`, `dyncall/pas/PAS_server.pl`) and docs.
+- `examples/` -- Workspace-authored Prolog/s(CASP) programs (`permit_rules.pl`, `clpb_bdd_export.pl`) and visual generator script.
+- `md/` -- Tutorials, glossary, and architectural notes.
+- `img/` -- Vector SVG diagrams only (never PNG duplicates of SVGs).
+- `output/` -- Generated collapsible HTML proof reports (`permit_proof.html`).
+- `src/rule_viz/` -- Python package wrapping `swipl sscasp` / `library(clpb)` JSON output into SVG and HTML visuals.
+- `nb/` -- Optional reactive Marimo visualization notebooks (`rule_verification_viz.py`).
+- `tests/` -- Pytest suite (`test_rule_viz.py`, `test_setup.py`).
+
+---
+
+## 3. Prolog & `s(CASP)` Operational Conventions
+
+- **Prefer `swipl sscasp -s <N>` for non-interactive runs**: Classic `swipl scasp` without `-s` can block waiting for more solutions.
+- **Handle empty answer sets properly**: `swipl sscasp --json=-` prints `{"answers": []}` on stdout and exits with status `1` when a query has no models. Treat valid JSON with `"answers": []` as a valid empty result, not a crash.
+- **Respect the two `s(CASP)` syntax modes**:
+  - *Standalone CLI files* (`swipl sscasp file.pl`): Use `#pred`, `#abducible`, `#show`, global constraints `:- Body.`, and a trailing `?- Query.`.
+  - *Embedded / SWISH / `http.pl` modules*: Load `:- use_module(library(scasp)).` and write global constraints as `false :- Body.`.
+- **SWISH examples in CLI**: Load `-l playground/swish_compat.pl` before any SWISH `.pl` file that uses `:- use_rendering(...)`.
+- **Inline `swipl -g` operators**: When running inline queries using custom operators (`~`, `#>`, `#=<`, `not`), put `use_module(...)` in a separate preceding `-g` flag so operators are defined before parsing the goal.
+- **Windows shell & Python path**:
+  - Default shell is Windows PowerShell 5.1: use `;` and check `$LASTEXITCODE` instead of `&&` or `||`.
+  - Bare `python` is not on default PATH; invoke `C:\Python312\python.exe` explicitly.
+  - Set `$env:PYTHONPATH="src"` when running scripts or `pytest` against `src/rule_viz/`.
 
 ---
 
 ## 4. Testing & Verification
 
-- Tests are in `tests/` and run with `pytest`.
-- Run tests via terminal:
+- **Prolog unit tests**: Use `library(plunit)` (`:- begin_tests(...).` / `swipl -g run_tests -t halt`).
+- **Python & solver integration tests**:
   ```powershell
-  pytest
+  $env:PYTHONPATH="src"; C:\Python312\python.exe -m pytest -v
   ```
-- Or run the setup check:
-  ```powershell
-  python tests/test_setup.py
-  ```
+- **Smoke-check rules**: Verify both positive proofs (`permit_approved(...)`) and classical refutations (`-permit_approved(...)`) when modeling regulatory exceptions.
 
 ---
 
-## 5. Agent Instructions & Code Integrity
+## 5. Code Integrity & Visualization Standards
 
-- **Preserve Comments:** Never delete or overwrite comments unless explicitly instructed.
-- **Preserve Formatting:** Do not reformat unchanged code or alter author indentation conventions.
-- **Type Annotations:** Use Python standard typing annotations (`Optional`, `Union`, `List`, `Dict`, `Tuple` or Python 3.10+ union `|`).
-- **Clickable Links:** When referencing project files in chat, always provide clickable Markdown links (e.g., `[settings.json](file:///c:/dev/pyTemplate-master/.vscode/settings.json)`).
+- **Pure ASCII in code and SVGs**: Avoid Unicode glyphs or emojis in `.pl`, `.py`, and `.svg` files (use `<=`, `>=`, `->`, `!=`, `not`).
+- **Preserve comments & formatting**: Never remove comments or reformat unchanged code.
+- **SVG always wins**: Generate `.svg` vector diagrams (never emit `.png` copies when an `.svg` exists). Use responsive `viewBox` layouts legible on mobile screens.
+- **No ASCII or Mermaid charts**: Use SVG diagrams or Obsidian `.canvas` for visual workflows.
+- **Documentation & links**: Save extended tutorials and reference notes inside `md/` and always cite workspace files using clickable `file:///` links with forward slashes.
