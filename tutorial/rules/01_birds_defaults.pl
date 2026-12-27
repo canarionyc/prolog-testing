@@ -1,20 +1,16 @@
-% Lesson 01: Defaults, Exceptions, Two Negations, and Counter-Exceptions
-% Standalone s(CASP) file for `swipl sscasp` (do NOT mix with use_module(library(scasp))).
-%
-% Adapted from playground/scasp/examples/birds.pl plus the `hero` counter-exception.
-%
-% Run:
-%   swipl sscasp -s 0 --tree --human tutorial/01_birds_defaults.pl
-%   swipl sscasp -s 0 --tree --human --no-nmr --query="-flies(X)" tutorial/01_birds_defaults.pl
-%   swipl sscasp -s 0 --tree --human --html=output/01_birds.html tutorial/01_birds_defaults.pl
+% Lesson 01 (Rules only): Defaults, Exceptions, Two Negations, and Counter-Exceptions
+% Pure assertions and rules -- no queries in this file.
+% Run via: tutorial/drivers/01_birds_defaults_runner.pl
 
-#pred penguin(X) :: '@(X) is a penguin'.
-#pred wounded_bird(X) :: '@(X) is a wounded bird'.
-#pred can_overcome_wound(X) :: '@(X) can overcome its wound'.
-#pred bird(X) :: '@(X) is a bird'.
-#pred ab(X) :: '@(X) is an abnormal exception'.
-#pred flies(X) :: '@(X) can fly'.
-#pred -flies(X) :: '@(X) cannot fly'.
+:- use_module(library(sscasp)).
+
+#pred penguin(_X) :: '@(X) is a penguin'.
+#pred wounded_bird(_X) :: '@(X) is a wounded bird'.
+#pred can_overcome_wound(_X) :: '@(X) can overcome its wound'.
+#pred bird(_X) :: '@(X) is a bird'.
+#pred ab(_X) :: '@(X) is an abnormal exception'.
+#pred flies(_X) :: '@(X) can fly'.
+#pred -flies(_X) :: '@(X) cannot fly'.
 
 % --- Facts ---
 penguin(sam).
@@ -47,6 +43,3 @@ flies(X) :- bird(X), not ab(X).
 -bird(X) :- not bird(X).
 -penguin(X) :- not penguin(X).
 -ab(X) :- not ab(X).
-
-% Expected: X = tweety ; X = hero.
-?- flies(X).

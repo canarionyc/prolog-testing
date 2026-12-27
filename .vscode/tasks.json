@@ -49,6 +49,60 @@
                 }
             },
             "problemMatcher": []
+        },
+        {
+            "label": "Prolog / s(CASP): Run Active Driver (*_runner.pl)",
+            "type": "shell",
+            "command": "swipl -q -l \"${file}\" -g run -t halt",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "s(CASP): Run Active Standalone File (swipl sscasp)",
+            "type": "shell",
+            "command": "swipl sscasp -s 0 --tree --human \"${file}\"",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "s(CASP): Export Standalone File to Collapsible HTML",
+            "type": "shell",
+            "command": "swipl sscasp -s 0 --tree --human --html=\"${workspaceFolder}/output/${fileBasenameNoExtension}_proof.html\" \"${file}\"",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "SWI-Prolog: Open Active File in REPL",
+            "type": "shell",
+            "command": "swipl -l \"${file}\"",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "SWI-Prolog: Debug Active File in swipl-win (GUI)",
+            "type": "shell",
+            "command": "swipl-win -l \"${file}\"",
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            },
+            "problemMatcher": []
         }
     ]
 }

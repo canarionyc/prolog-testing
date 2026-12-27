@@ -1,67 +1,54 @@
-# Progressive `s(CASP)` Tutorial (Ley 4/2017 Learning Track)
+# Progressive `s(CASP)` Tutorial (*Numerical Recipes* Layout)
 
-Self-contained, runnable tutorial directory building step by step from the classic `birds.pl` defaults example to modular regulatory reasoning for **Ley 4/2017 del Suelo y ENP**.
+Self-contained, runnable tutorial organized in the *Numerical Recipes* style:
 
-Run all 6 lessons at once from the repo root:
+- **`tutorial/rules/`** -- Pure assertions, `#pred` annotations, `#abducible` declarations, and rules (**no queries**).
+- **`tutorial/drivers/`** -- Query runners ending in `*_runner.pl` that load their matching rule file via `:- ensure_loaded('../rules/<lesson>.pl').` and expose `run/0`.
+
+Every file uses embedded `:- use_module(library(sscasp)).` with `_Var` template heads and `false :- Body.` global constraints, so **all 12 files** pass `prolog-lsp` (`prolog_xref`) with **0 errors and 0 warnings** and run directly in plain `swipl`, `swipl-win`, and Antigravity **`Ctrl+Shift+B`**.
+
+Run all 6 drivers + `prolog_xref` lint check at once:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tutorial/run_tutorial.ps1
 ```
 
-Or launch them inside the local SWISH-style web UI:
-
-```powershell
-swipl -Dsscasp playground/scasp/examples/dyncall/http.pl --port=8080 --examples=tutorial:examples:playground/scasp/examples
-```
-
-*(Note: `http.pl` runs embedded mode, where global constraints use `false :- Body.` as shown in Lesson 06; Lessons 01-05 are standalone CLI files for `swipl sscasp`.)*
-
 ---
 
 ## Lesson Map
 
-| # | File | Concept | Ley 4/2017 Parallel |
-| :--- | :--- | :--- | :--- |
-| 01 | [01_birds_defaults.pl](file:///c:/dev/prolog-testing/tutorial/01_birds_defaults.pl) | Defaults (`not`), classical negation (`-`), and the `hero` counter-exception | Rule -> Exception -> Counter-exception |
-| 02 | [02_opera_worlds.pl](file:///c:/dev/prolog-testing/tutorial/02_opera_worlds.pl) | Even negation cycles + global integrity bans (`:- Body.`) | Competing legal paths with hard statutory bans |
-| 03 | [03_abduction_subsanacion.pl](file:///c:/dev/prolog-testing/tutorial/03_abduction_subsanacion.pl) | Abduction (`#abducible`) for missing prerequisites | *Subsanacion* (legalization vs. restitution) |
-| 04 | [04_permit_clpq.pl](file:///c:/dev/prolog-testing/tutorial/04_permit_clpq.pl) | Continuous `CLP(Q)` thresholds (`H`, `FAR`, `H + 8*FAR #=< 36`) | Symbolic urbanistic envelopes without grounding |
-| 05 | [05_deadlines_event_calculus.pl](file:///c:/dev/prolog-testing/tutorial/05_deadlines_event_calculus.pl) | Continuous time & interruption events | 4-year *prescripcion* & ENP non-prescriptibility |
-| 06 | [06_modular_rules_and_cases.pl](file:///c:/dev/prolog-testing/tutorial/06_modular_rules_and_cases.pl) | Embedded `library(scasp)` + `false :- Body.` | Static law module separated from parcel records |
+| # | Rules File (assertions only) | Driver File (queries + `run/0`) | Concept | Ley 4/2017 Parallel |
+| :--- | :--- | :--- | :--- | :--- |
+| 01 | [01_birds_defaults.pl](file:///c:/dev/prolog-testing/tutorial/rules/01_birds_defaults.pl) | [01_birds_defaults_runner.pl](file:///c:/dev/prolog-testing/tutorial/drivers/01_birds_defaults_runner.pl) | Defaults (`not`), classical `-`, `hero` counter-exception | Rule -> Exception -> Counter-exception |
+| 02 | [02_opera_worlds.pl](file:///c:/dev/prolog-testing/tutorial/rules/02_opera_worlds.pl) | [02_opera_worlds_runner.pl](file:///c:/dev/prolog-testing/tutorial/drivers/02_opera_worlds_runner.pl) | Even negation cycles + hard ban (`false :- Body.`) | Competing legal paths with statutory bans |
+| 03 | [03_abduction_subsanacion.pl](file:///c:/dev/prolog-testing/tutorial/rules/03_abduction_subsanacion.pl) | [03_abduction_subsanacion_runner.pl](file:///c:/dev/prolog-testing/tutorial/drivers/03_abduction_subsanacion_runner.pl) | Abduction (`#abducible`) for missing prerequisites | *Subsanacion* (legalization vs. restitution) |
+| 04 | [04_permit_clpq.pl](file:///c:/dev/prolog-testing/tutorial/rules/04_permit_clpq.pl) | [04_permit_clpq_runner.pl](file:///c:/dev/prolog-testing/tutorial/drivers/04_permit_clpq_runner.pl) | Continuous `CLP(Q)` thresholds (`H`, `FAR`) | Symbolic urbanistic envelopes |
+| 05 | [05_deadlines_event_calculus.pl](file:///c:/dev/prolog-testing/tutorial/rules/05_deadlines_event_calculus.pl) | [05_deadlines_event_calculus_runner.pl](file:///c:/dev/prolog-testing/tutorial/drivers/05_deadlines_event_calculus_runner.pl) | Continuous time & interruption events | 4-year *prescripcion* & ENP exception |
+| 06 | [06_modular_rules_and_cases.pl](file:///c:/dev/prolog-testing/tutorial/rules/06_modular_rules_and_cases.pl) | [06_modular_rules_and_cases_runner.pl](file:///c:/dev/prolog-testing/tutorial/drivers/06_modular_rules_and_cases_runner.pl) | Static rules separated from case facts | Reusable law module + parcel records |
 
 ---
 
-## Individual Commands
+## Using the Drivers
 
+### Option A: One-key run in Antigravity IDE
+Open any `*_runner.pl` file and press **`Ctrl+Shift+B`** (`Prolog / s(CASP): Run Active Driver (*_runner.pl)`).
+
+### Option B: Command line
 ```powershell
-# Lesson 01: tweety & hero fly; sam, john, and others do not
-swipl sscasp -s 0 --tree --human tutorial/01_birds_defaults.pl
-swipl sscasp -s 0 --tree --human --no-nmr --query="-flies(X)" tutorial/01_birds_defaults.pl
-
-# Lesson 02: opera days excluding monday and tuesday
-swipl sscasp -s 0 --tree --human tutorial/02_opera_worlds.pl
-
-# Lesson 03: abduction / subsanacion paths
-swipl sscasp -s 0 --tree --human tutorial/03_abduction_subsanacion.pl
-swipl sscasp -s 0 --tree --human --query="legality_restored(case_enp, Path)" tutorial/03_abduction_subsanacion.pl
-
-# Lesson 04: symbolic continuous CLP(Q) compliance regions
-swipl sscasp -s 0 --tree --no-nmr tutorial/04_permit_clpq.pl
-swipl sscasp -s 0 --tree --no-nmr --json=- tutorial/04_permit_clpq.pl
-
-# Lesson 05: continuous-time prescription clock
-swipl sscasp -s 0 --tree --no-nmr --human tutorial/05_deadlines_event_calculus.pl
-swipl sscasp -s 0 --tree --no-nmr --human --query="-prescribed(lot_enp, 2026)" tutorial/05_deadlines_event_calculus.pl
-swipl sscasp -s 0 --tree --no-nmr --human --query="-prescribed(lot_inspected, 2026)" tutorial/05_deadlines_event_calculus.pl
-
-# Lesson 06: embedded SWI-Prolog + library(scasp)
-swipl -Dsscasp -q -l tutorial/06_modular_rules_and_cases.pl -g demo -t halt
+swipl -q -l tutorial/drivers/01_birds_defaults_runner.pl -g run -t halt
+swipl -q -l tutorial/drivers/03_abduction_subsanacion_runner.pl -g run -t halt
+swipl -q -l tutorial/drivers/04_permit_clpq_runner.pl -g run -t halt
 ```
 
-## Export Any Lesson as a Collapsible HTML Proof Tree
-
+### Option C: Interactive SWI-Prolog REPL (ask your own queries)
 ```powershell
-swipl sscasp -s 0 --tree --human --html=output/01_birds.html tutorial/01_birds_defaults.pl
+swipl -l tutorial/drivers/01_birds_defaults_runner.pl
+# At ?- prompt:
+# ?- run.               % run all prepared driver queries
+# ?- ? flies(X).        % bindings + model (; for next answer)
+# ?- ??++ flies(X).     % human-language justification + model
 ```
 
-For full conceptual notes and diagrams, see [md/tutorial_rule_verification_viz.md](file:///c:/dev/prolog-testing/md/tutorial_rule_verification_viz.md) and [md/glossary.md](file:///c:/dev/prolog-testing/md/glossary.md).
+For standalone CLI files (like [examples/permit_rules.pl](file:///c:/dev/prolog-testing/examples/permit_rules.pl)), use the **`s(CASP): Run Active Standalone File (swipl sscasp)`** task.
+
+See also [md/tutorial_rule_verification_viz.md](file:///c:/dev/prolog-testing/md/tutorial_rule_verification_viz.md) and [md/glossary.md](file:///c:/dev/prolog-testing/md/glossary.md).

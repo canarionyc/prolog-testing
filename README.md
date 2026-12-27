@@ -39,7 +39,7 @@ Workspace for learning **Prolog**, **Constraint Logic Programming (CLP)**, and *
 
 ## 2. Workspace Directory Layout
 
-- [tutorial/](file:///c:/dev/prolog-testing/tutorial/README.md) -- 6 progressive, self-contained `s(CASP)` lessons (`01_birds_defaults.pl` through `06_modular_rules_and_cases.pl`) plus `run_tutorial.ps1`.
+- [tutorial/](file:///c:/dev/prolog-testing/tutorial/README.md) -- *Numerical Recipes*-style tutorial: pure rule files in `tutorial/rules/` and query drivers in `tutorial/drivers/*_runner.pl` (all pass `prolog-lsp` with 0 errors/warnings).
 - [books/simply-logical-master/](file:///c:/dev/prolog-testing/books/simply-logical-master/README.md) -- Peter Flach's *Simply Logical* book, markdown chapters, and Prolog source code (`src/code/`).
 - [playground/swish-examples/](file:///c:/dev/prolog-testing/playground/swish-examples) -- `58` local SWISH `.pl` and `.swinb` examples (including `kb.pl`).
 - [playground/scasp/](file:///c:/dev/prolog-testing/playground/scasp) -- `105` `s(CASP)` examples (including `birds.pl`, Event Calculus benchmarks, `PAS_server.pl`) and documentation (`doc/`).
