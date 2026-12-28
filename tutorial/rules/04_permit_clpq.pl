@@ -90,3 +90,10 @@ permit_approved(P, H, FAR) :-
     H #> 0,
     FAR #> 0,
     H + 8*FAR #> 36.
+
+/** <examples>
+?- ? permit_approved(tower_b, 18, 2).
+?- ? permit_approved(tower_b, H, FAR).
+?- ??++ -permit_approved(heritage_c, 10, 1).
+?- ? permit_approved(heritage_d, H, FAR).
+*/

@@ -38,3 +38,9 @@ legality_restored(C, restitution) :-
     infraction(C, _),
     physical_demolition(C),
     not technical_project(C).
+
+/** <examples>
+?- ? legality_restored(case_urban, Path).
+?- ??++ legality_restored(case_urban, Path).
+?- ??++ legality_restored(case_enp, Path).
+*/

@@ -1,0 +1,76 @@
+/* Dark-mode fix for ssCASP/s(CASP) proof trees and Prolog comments in local SWISH.
+   Overrides hardcoded light-theme colors (black, blue, darkgreen) from sscasp.css
+   and neon green comments from prolog.css using SWISH's native light-dark() convention. */
+
+.collapsable.collapsed > .collapsable-header > .collapse-toggler:before {
+    border-color: transparent light-dark(#1d4ed8, #60a5fa) !important;
+}
+
+.collapsable > .collapsable-header > .collapse-toggler:before {
+    border-color: light-dark(#1d4ed8, #60a5fa) transparent !important;
+}
+
+/* Human-readable justification and model atoms.
+   Note: sscasp/html.pl emits class="atom pos" for custom #pred -p(...) templates
+   because description_of/3 matches before peeling `-`, while the sibling
+   .machine span still carries .atom.neg and .human carries title="-...". */
+.scasp-atom .human .atom.pos {
+    color: light-dark(#15803d, #86efac) !important;
+}
+
+.scasp-atom .human .atom.proved {
+    color: light-dark(#1d4ed8, #93c5fd) !important;
+}
+
+.scasp-atom .human .atom.chs {
+    color: light-dark(#6d28d9, #c4b5fd) !important;
+}
+
+.scasp-atom .human .atom.assume {
+    color: light-dark(#0e7490, #67e8f9) !important;
+}
+
+.scasp-atom .human .atom.neg,
+.scasp-atom:has(> .machine .atom.neg:not(.not):not(.proved):not(.chs)) > .human .atom.pos,
+.scasp-atom > .human[title^="-"] .atom.pos {
+    color: light-dark(#dc2626, #fca5a5) !important;
+}
+
+.scasp-atom .human .atom.not,
+.scasp-atom:has(> .machine .atom.not:not(.neg):not(.proved):not(.chs)) > .human .atom.pos,
+.scasp-atom > .human[title^="not "] .atom.pos {
+    color: light-dark(#b45309, #fbbf24) !important;
+}
+
+.scasp-atom .human .atom.not.neg,
+.scasp-atom:has(> .machine .atom.not.neg:not(.proved):not(.chs)) > .human .atom.pos,
+.scasp-atom > .human[title^="not -"] .atom.pos {
+    color: light-dark(#0f766e, #5eead4) !important;
+}
+
+/* Keep embedded Prolog terms inside human sentences matching the enclosing atom color */
+.scasp-atom .human .atom .pl-atom {
+    color: inherit !important;
+}
+
+/* Machine-readable proof / model atoms */
+.scasp-atom .machine .atom.pos     > .pl-compound > .pl-functor,
+.scasp-atom .machine .atom.pos     > .pl-atom                   { color: light-dark(#15803d, #86efac) !important; }
+.scasp-atom .machine .atom.proved  > .pl-compound > .pl-functor,
+.scasp-atom .machine .atom.proved  > .pl-atom                   { color: light-dark(#1d4ed8, #93c5fd) !important; }
+.scasp-atom .machine .atom.chs     > .pl-compound > .pl-functor,
+.scasp-atom .machine .atom.chs     > .pl-atom                   { color: light-dark(#6d28d9, #c4b5fd) !important; }
+.scasp-atom .machine .atom.assume  > .pl-compound > .pl-functor,
+.scasp-atom .machine .atom.assume  > .pl-atom                   { color: light-dark(#0e7490, #67e8f9) !important; }
+.scasp-atom .machine .atom.neg     > .pl-compound > .pl-functor,
+.scasp-atom .machine .atom.neg     > .pl-atom                   { color: light-dark(#dc2626, #fca5a5) !important; }
+.scasp-atom .machine .atom.not     > .pl-compound > .pl-functor,
+.scasp-atom .machine .atom.not     > .pl-atom                   { color: light-dark(#b45309, #fbbf24) !important; }
+.scasp-atom .machine .atom.not.neg > .pl-compound > .pl-functor,
+.scasp-atom .machine .atom.not.neg > .pl-atom                   { color: light-dark(#0f766e, #5eead4) !important; }
+
+/* CodeMirror Prolog comments: dark olive in dark mode instead of neon green */
+.cm-s-prolog span.cm-comment,
+.cm-s-prolog span.cm-comment_string {
+    color: light-dark(#556b2f, #7a8b4f) !important;
+}

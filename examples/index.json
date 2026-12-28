@@ -1,0 +1,9 @@
+{
+  "menu": [
+    { "group": "workspace_examples", "rank": 40000 }
+  ],
+  "files": [
+    { "file": "permit_rules.pl",    "title": "Example: Building Permit Rules (H & FAR)", "group": "workspace_examples", "rank": 10 },
+    { "file": "clpb_bdd_export.pl", "title": "Example: CLP(B) BDD JSON Exporter",        "group": "workspace_examples", "rank": 20 }
+  ]
+}

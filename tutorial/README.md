@@ -3,7 +3,8 @@
 Self-contained, runnable tutorial organized in the *Numerical Recipes* style:
 
 - **`tutorial/rules/`** -- Pure assertions, `#pred` annotations, `#abducible` declarations, and rules (**no queries**).
-- **`tutorial/drivers/`** -- Query runners ending in `*_runner.pl` that load their matching rule file via `:- ensure_loaded('../rules/<lesson>.pl').` and expose `run/0`.
+- **`tutorial/queries/`** -- Separate SWISH IDE query files (`*_queries.pl`) that import the pure rule file via `:- include(example('<lesson>.pl')).` and populate SWISH's **Examples** dropdown next to **Run!** via `/** <examples> ... */`.
+- **`tutorial/drivers/`** -- CLI query runners ending in `*_runner.pl` that load their matching rule file via `:- ensure_loaded('../rules/<lesson>.pl').` and expose `run/0`.
 
 Every file uses embedded `:- use_module(library(sscasp)).` with `_Var` template heads and `false :- Body.` global constraints, so **all 12 files** pass `prolog-lsp` (`prolog_xref`) with **0 errors and 0 warnings** and run directly in plain `swipl`, `swipl-win`, and Antigravity **`Ctrl+Shift+B`**.
 

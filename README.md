@@ -23,12 +23,10 @@ Workspace for learning **Prolog**, **Constraint Logic Programming (CLP)**, and *
 
 ### Local SWISH Status
 
-- **Full SWISH web IDE is NOT installed locally** (no local SWISH server checkout, Docker, or WSL distro).
-- **Local SWISH examples ARE installed**: `58` files in [playground/swish-examples/](file:///c:/dev/prolog-testing/playground/swish-examples), including the exact local copy of `https://swish.swi-prolog.org/example/kb.pl` at [kb.pl](file:///c:/dev/prolog-testing/playground/swish-examples/kb.pl).
-- **CLI compatibility shim**: [swish_compat.pl](file:///c:/dev/prolog-testing/playground/swish_compat.pl) strips SWISH-only `:- use_rendering(...)` directives so SWISH `.pl` files load cleanly in `swipl`.
-- **Built-in SWISH-style web UIs for `s(CASP)`**:
-  - [http.pl](file:///c:/dev/prolog-testing/playground/scasp/examples/dyncall/http.pl) (interactive rule editor, HTML/JSON output, collapsible proof trees)
-  - [PAS_server.pl](file:///c:/dev/prolog-testing/playground/scasp/examples/dyncall/pas/PAS_server.pl) (Physician Advisory System interactive web demo)
+- **Full SWISH web IDE IS installed locally** at `C:\repos\swish-master` (unmodified third-party repo).
+- **Zero-modification launcher**: Start from this workspace with `swipl scripts/start_swish.pl` (or task **`SWISH: Start Local IDE (http://localhost:3050/)`**). It stores session `data/` inside `c:\dev\prolog-testing\data` (gitignored), enables `ssCASP` collapsible proof trees, enables IDE read/write mode, and merges `tutorial/rules`, `tutorial/drivers`, and `examples` into the Examples menu **alongside** SWISH's built-in examples (including `kb.pl`).
+- **Local SWISH reference examples**: `58` files in [playground/swish-examples/](file:///c:/dev/prolog-testing/playground/swish-examples) (+ [swish_compat.pl](file:///c:/dev/prolog-testing/playground/swish_compat.pl) CLI shim).
+- **Lightweight `s(CASP)` web demos**: [http.pl](file:///c:/dev/prolog-testing/playground/scasp/examples/dyncall/http.pl) and [PAS_server.pl](file:///c:/dev/prolog-testing/playground/scasp/examples/dyncall/pas/PAS_server.pl).
 
 ### Not Installed Locally (Optional Future Additions)
 

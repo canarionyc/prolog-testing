@@ -1,0 +1,13 @@
+{
+  "menu": [
+    { "group": "tutorial_rules", "rank": 1000 }
+  ],
+  "files": [
+    { "file": "01_birds_defaults.pl",           "title": "01 Rules: Birds (defaults + hero)",        "group": "tutorial_rules", "rank": 10 },
+    { "file": "02_opera_worlds.pl",             "title": "02 Rules: Opera (cycles + hard ban)",      "group": "tutorial_rules", "rank": 20 },
+    { "file": "03_abduction_subsanacion.pl",    "title": "03 Rules: Subsanacion (abduction)",        "group": "tutorial_rules", "rank": 30 },
+    { "file": "04_permit_clpq.pl",              "title": "04 Rules: Permit (H & FAR CLP(Q))",        "group": "tutorial_rules", "rank": 40 },
+    { "file": "05_deadlines_event_calculus.pl", "title": "05 Rules: Deadlines & Prescription",       "group": "tutorial_rules", "rank": 50 },
+    { "file": "06_modular_rules_and_cases.pl",  "title": "06 Rules: Modular law vs. cases",          "group": "tutorial_rules", "rank": 60 }
+  ]
+}

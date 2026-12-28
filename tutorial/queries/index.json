@@ -1,0 +1,13 @@
+{
+  "menu": [
+    { "group": "tutorial_queries", "rank": 2000 }
+  ],
+  "files": [
+    { "file": "01_birds_defaults_queries.pl",           "title": "01 Queries: Birds (SWISH)",           "group": "tutorial_queries", "rank": 10 },
+    { "file": "02_opera_worlds_queries.pl",             "title": "02 Queries: Opera (SWISH)",           "group": "tutorial_queries", "rank": 20 },
+    { "file": "03_abduction_subsanacion_queries.pl",    "title": "03 Queries: Subsanacion (SWISH)",     "group": "tutorial_queries", "rank": 30 },
+    { "file": "04_permit_clpq_queries.pl",              "title": "04 Queries: Permit CLP(Q) (SWISH)",   "group": "tutorial_queries", "rank": 40 },
+    { "file": "05_deadlines_event_calculus_queries.pl", "title": "05 Queries: Prescription (SWISH)",    "group": "tutorial_queries", "rank": 50 },
+    { "file": "06_modular_rules_and_cases_queries.pl",  "title": "06 Queries: Modular law (SWISH)",     "group": "tutorial_queries", "rank": 60 }
+  ]
+}

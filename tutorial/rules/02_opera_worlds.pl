@@ -20,3 +20,9 @@ baby(tuesday).
 % --- Global integrity constraint (hard ban, embedded syntax: `false :- Body.`) ---
 % You may NEVER go to the opera on a day you have to babysit.
 false :- baby(D), opera(D).
+
+/** <examples>
+?- ? opera(D).
+?- ??++ opera(D).
+?- ? home(D).
+*/

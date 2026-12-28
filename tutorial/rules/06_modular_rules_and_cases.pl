@@ -40,3 +40,9 @@ project_filed(parcel_202).
 project_filed(parcel_303).
 
 pending_sanction(parcel_202).
+
+/** <examples>
+?- ? can_grant_license(P).
+?- ??++ can_grant_license(P).
+?- ??++ -can_grant_license(P).
+*/

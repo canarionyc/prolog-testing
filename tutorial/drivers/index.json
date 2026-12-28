@@ -1,0 +1,13 @@
+{
+  "menu": [
+    { "group": "tutorial_drivers", "rank": 30000 }
+  ],
+  "files": [
+    { "file": "01_birds_defaults_runner.pl",           "title": "01 Runner: Birds queries",           "group": "tutorial_drivers", "rank": 10 },
+    { "file": "02_opera_worlds_runner.pl",             "title": "02 Runner: Opera queries",           "group": "tutorial_drivers", "rank": 20 },
+    { "file": "03_abduction_subsanacion_runner.pl",    "title": "03 Runner: Subsanacion queries",     "group": "tutorial_drivers", "rank": 30 },
+    { "file": "04_permit_clpq_runner.pl",              "title": "04 Runner: Permit CLP(Q) queries",   "group": "tutorial_drivers", "rank": 40 },
+    { "file": "05_deadlines_event_calculus_runner.pl", "title": "05 Runner: Prescription queries",    "group": "tutorial_drivers", "rank": 50 },
+    { "file": "06_modular_rules_and_cases_runner.pl",  "title": "06 Runner: Modular law queries",     "group": "tutorial_drivers", "rank": 60 }
+  ]
+}

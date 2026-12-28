@@ -183,3 +183,4 @@ cython_debug/
 playground/
 books/
 *.html
+data/

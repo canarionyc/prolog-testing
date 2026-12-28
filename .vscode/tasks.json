@@ -103,6 +103,16 @@
                 "panel": "shared"
             },
             "problemMatcher": []
+        },
+        {
+            "label": "SWISH: Start Local IDE (http://localhost:3050/)",
+            "type": "shell",
+            "command": "swipl scripts/start_swish.pl --port=3050",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
         }
     ]
 }

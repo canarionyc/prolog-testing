@@ -41,3 +41,10 @@ prescribed(Lot, Tnow) :-
     works_completed(Lot, Tdone),
     Tnow #>= Tdone,
     interrupted(Lot, Tdone, Tnow).
+
+/** <examples>
+?- ? prescribed(lot_clean, Tnow).
+?- ??++ prescribed(lot_clean, Tnow).
+?- ??++ -prescribed(lot_enp, 2026).
+?- ??++ -prescribed(lot_inspected, 2026).
+*/
